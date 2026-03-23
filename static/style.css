@@ -1,0 +1,144 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    /* background: #f4f7fb; */
+    margin: 0;
+
+    padding: 40px;
+    padding-top: 0px;
+    color: #2c3e50;
+
+    background:
+        
+        url("/static/bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.hero {
+    display: flex;
+    gap: 30px;
+    background: #ffffff87;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.inputform {
+    flex: 1;
+    background: #f9fbff96;
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid #e6ecf5;
+}
+
+.inputform p {
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-size: larger;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+
+input {
+    margin-top: 6px;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #ccd6e0;
+    font-size: 14px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4f7cff;
+    box-shadow: 0 0 0 2px rgba(79, 124, 255, 0.15);
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #4f7cff, #375de3);
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 124, 255, 0.35);
+}
+
+.plot {
+    flex: 1.2;
+    text-align: center;
+}
+
+.plot h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.plot img {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+}
+
+.result {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.low {
+    background: #eafaf1;
+    border-left: 6px solid #2ecc71;
+    color: #1e8449;
+}
+
+.medium {
+    background: #fff6e5;
+    border-left: 6px solid #f39c12;
+    color: #9c640c;
+}
+
+.high {
+    background: #fdecea;
+    border-left: 6px solid #e74c3c;
+    color: #922b21;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+    }
+}

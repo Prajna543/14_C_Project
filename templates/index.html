@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Healthcare Fraud Risk Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Healthcare Provider Fraud Risk Assessment</h1>
+
+    <div class="hero">
+        <div class="inputform">
+            <p>Enter basic provider activity details to assess fraud risk.</p>
+
+            <form method="post" action="/">
+                <label>Average Claim Amount</label><br>
+                <input type="number" step="any" name="avg_claim"
+                    value="{{ avg_claim if avg_claim is not none else '' }}" required><br>
+
+                <label>Total Number of Claims</label><br>
+                <input type="number" name="claim_count" value="{{ claim_count if claim_count is not none else '' }}"
+                    required><br>
+
+                <label>Number of Unique Patients</label><br>
+                <input type="number" name="beneficiary_count"
+                    value="{{ beneficiary_count if beneficiary_count is not none else '' }}" required><br>
+
+                <label>Number of Active Days</label><br>
+                <input type="number" name="active_days" value="{{ active_days if active_days is not none else '' }}"
+                    required><br>
+
+                <br>
+                <button type="submit">Check Fraud Risk</button>
+            </form>
+        </div>
+
+        {% if plot_ready %}
+        <div class="plot">
+            <h3>Provider Clusters with Your Position</h3>
+
+            <img src="{{ url_for('static', filename='cluster_with_user.png') }}"
+                style="width:600px; border:1px solid #ccc;">
+
+            <p style="font-size:14px; color:#555;">
+                This visualization projects multi-dimensional provider behavior into a 2D space for interpretability.
+                Distances indicate similarity to historical risk patterns.
+            </p>
+
+        </div>
+        {% endif %}
+    </div>
+    {% if risk %}
+    <div class="result {{ risk_level }}">
+        <strong>Your Risk Level:</strong> {{ risk }} <br>
+        <strong>Model Fraud Probability:</strong> {{ probability }}% <br>
+        <strong>Distance to {{ risk }} Cluster:</strong> {{ cluster_distance }} <br><br>
+        <em>{{ explanation }}</em>
+    </div>
+    {% endif %}
+
+
+
+    <script>
+        document.querySelectorAll("input").forEach(input => {
+            input.addEventListener("focus", () => {
+                input.value = "";
+            });
+        });
+    </script>
+
+</body>
+
+
+</html>
